@@ -133,7 +133,18 @@ const session = (name, length) => ({
 
 /* ---- 01 · Products ------------------------------------------------------ */
 
+// The two I work on now come first, then the ones I made on my own.
 const products = [
+	fromProject('Thirdpen', {
+		kind: 'product',
+		media: { type: 'youtube', id: 'C6RJ8lcIKs4' },
+		room: rooms.thirdpen
+	}),
+	fromProject('Owostack', {
+		kind: 'product',
+		media: { type: 'youtube', id: 'vVq5Qrd2Qmc' },
+		room: rooms.owostack
+	}),
 	fromProject('Chump', {
 		kind: 'product',
 		media: { type: 'youtube', id: 'B7cCCHSHM-k' },
@@ -143,16 +154,6 @@ const products = [
 		kind: 'product',
 		media: { type: 'youtube', id: 'RMmiLAX0kxc' },
 		room: rooms.aiQuery
-	}),
-	fromProject('Owostack', {
-		kind: 'product',
-		media: { type: 'youtube', id: 'vVq5Qrd2Qmc' },
-		room: rooms.owostack
-	}),
-	fromProject('Thirdpen', {
-		kind: 'product',
-		media: { type: 'youtube', id: 'C6RJ8lcIKs4' },
-		room: rooms.thirdpen
 	})
 ];
 
@@ -436,16 +437,23 @@ const shown = new Set(
 // Pictures known to belong to another project, left off rather than shown wrong.
 const borrowedPictures = new Set(['DrShare']);
 
+// A host that no longer answers. Its pictures are passed over, so a project
+// gets a line in the list instead of an empty frame.
+const deadHosts = ['rawcontent.dearfutureself.me'];
+const pictureOf = (project) =>
+	borrowedPictures.has(project.name)
+		? undefined
+		: project.imagelist?.find((src) => !deadHosts.some((host) => src.includes(host)));
+
 const everythingElse = projects
 	.filter((project) => !shown.has(project.name))
 	.filter((project, index, list) => list.findIndex((item) => item.name === project.name) === index)
 	.map((project) =>
 		fromProject(project.name, {
 			kind: 'project',
-			media:
-				project.imagelist?.[0] && !borrowedPictures.has(project.name)
-					? { type: 'image', src: project.imagelist[0], ratio: '16 / 9' }
-					: undefined
+			media: pictureOf(project)
+				? { type: 'image', src: pictureOf(project), ratio: '16 / 9' }
+				: undefined
 		})
 	)
 	.concat([

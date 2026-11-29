@@ -6,6 +6,8 @@ export async function GET({ fetch }) {
 	const staticPages = [
 		{ loc: siteOrigin },
 		{ loc: `${siteOrigin}/about`, lastmod: '2024-01-17' },
+		{ loc: `${siteOrigin}/work`, lastmod: '2026-11-29' },
+		{ loc: `${siteOrigin}/resume`, lastmod: '2026-11-29' },
 		{ loc: `${siteOrigin}/blog` },
 		{ loc: `${siteOrigin}/blog/series/uth` },
 		{ loc: `${siteOrigin}/projects`, lastmod: '2024-01-17' },

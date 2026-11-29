@@ -37,7 +37,7 @@
 <svelte:head>
 	<Seo
 		title="Abdulmumin Yaqeen"
-		description="Fullstack developer, cybersecurity graduate, and writer. Exploring interfaces, dev tools, and experiments at the edge of software."
+		description="Product engineer and writer. Founding engineer at Thirdpen and co-founder of Owostack, building infrastructure for AI agents, dev tools, and the products on top of them."
 		canonical={siteOrigin}
 		image={defaultSocialImage}
 	/>

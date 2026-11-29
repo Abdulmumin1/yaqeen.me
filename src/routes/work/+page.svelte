@@ -2,10 +2,11 @@
 	import { resolve } from '$app/paths';
 	import Seo from '#components/general/seo.svelte';
 	import WorkCard from '#components/work/workCard.svelte';
+	import WorkExperience from '#components/work/workExperience.svelte';
 	import WorkGuide from '#components/work/workGuide.svelte';
 	import WorkIndex from '#components/work/workIndex.svelte';
 	import WorkTheater from '#components/work/workTheater.svelte';
-	import { intro, openSource as openSourceWords } from '#components/work/workWords.svelte';
+	import { intro, openSource as openSourceWords, reach } from '#components/work/workWords.svelte';
 	import { chapters } from '#lib/data/work.js';
 
 	let open = $state(null);
@@ -20,14 +21,21 @@
 <svelte:head>
 	<Seo
 		title="Work"
-		description="Products, systems, design and experiments by Abdulmumin Yaqeen, in six short chapters."
+		description="Abdulmumin Yaqeen is a product engineer: founding engineer at Thirdpen, co-founder of Owostack, four years at CloudPlexo. His products, systems, design and experiments."
 	/>
 </svelte:head>
 
 <div class="work">
 	<header class="page-column intro">
 		<h1 class="sr-only">Work</h1>
-		<p class="type-lead text-balance">{@render intro()}</p>
+
+		<!-- Who I am, then how to reach me, before anything else. -->
+		<div class="opening">
+			<p class="type-lead text-balance">{@render intro()}</p>
+			<p class="reach type-ui">{@render reach()}</p>
+		</div>
+
+		<WorkExperience />
 
 		<!-- The walk, set out before it starts. -->
 		<ol class="contents" aria-label="Chapters">
@@ -78,6 +86,14 @@
 			<p class="lede type-body text-pretty">{@render openSourceWords()}</p>
 		</div>
 	</section>
+
+	<!-- The walk ends where it began: how to reach me. -->
+	<footer class="page-column closing">
+		<p class="type-body text-pretty">
+			That’s the work. If you’d like to build something together, I’d like to hear about it.
+			{@render reach()}
+		</p>
+	</footer>
 </div>
 
 <WorkGuide chapters={walk} />
@@ -98,6 +114,27 @@
 	.intro .type-lead {
 		margin: 0;
 		color: var(--color-text-main);
+	}
+
+	.opening {
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap-heading);
+	}
+
+	.reach {
+		margin: 0;
+		color: var(--color-text-muted);
+	}
+
+	.closing {
+		padding-top: var(--gap-section);
+	}
+
+	.closing p {
+		max-width: 36rem;
+		margin: 0;
+		color: var(--color-text-body);
 	}
 
 	/* The contents: a number, a name, how many things are in it. */
