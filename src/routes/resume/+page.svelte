@@ -61,8 +61,8 @@
 
 <svelte:head>
 	<Seo
-		title="Résumé | Abdulmumin Yaqeen"
-		description="The résumé of Abdulmumin Yaqeen, a product engineer who builds infrastructure for AI agents, developer tools and the products on top of them."
+		title="Résumé | Abdulmumin (Yaqeen) Abdulkarim"
+		description="The résumé of Abdulmumin (Yaqeen) Abdulkarim, a product engineer who builds infrastructure for AI agents, developer tools and the products on top of them."
 	/>
 </svelte:head>
 
@@ -74,7 +74,7 @@
 -->
 <article class="page resume">
 	<header class="head">
-		<h1 class="type-title">Abdulmumin Yaqeen</h1>
+		<h1 class="type-title">Abdulmumin (Yaqeen) Abdulkarim</h1>
 		<p class="tagline type-body">
 			Product engineer. Infrastructure for AI agents, developer tools, and the products on top of
 			them.
