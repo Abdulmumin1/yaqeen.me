@@ -5,13 +5,13 @@
    An entry:
 
    {
-     id:     'owostack',
-     role:   'Co-founder',
-     place:  'Owostack',
-     href:   'https://owostack.com',        optional
-     years:  '2026 – now',                  what hangs in the margin
-     dates:  'Jun 2026 – Present',          to the month, for the résumé
-     terms:  'Full-time · Rwanda, remote',  optional, for the résumé
+     id:     'thirdpen',
+     role:   'Founding engineer',
+     place:  'Thirdpen',
+     href:   'https://thirdpen.app',        optional
+     years:  '2025 – now',                  what hangs in the margin
+     dates:  'Sep 2025 – Present',          to the month, for the résumé
+     terms:  'Full-time · Kigali, hybrid',  optional, for the résumé
      line:   ['Words, ', { text: 'a link', href }, ' and more words.'],
                                             one line for /work
      points: ['A bullet for the résumé.'],
@@ -21,22 +21,6 @@
 const cloudplexo = 'https://cloudplexo.com';
 
 export const experience = [
-	{
-		id: 'owostack',
-		role: 'Co-founder',
-		place: 'Owostack',
-		href: 'https://owostack.com',
-		years: '2026 – now',
-		dates: 'Jun 2026 – Present',
-		terms: 'Full-time · Rwanda, remote',
-		line: [
-			'A billing engine for AI products: plans, usage, credits and payments. I took it from an idea to production with early design partners.'
-		],
-		points: [
-			'Took a usage-based billing platform from concept to production with early design partners.',
-			'Built subscriptions, usage metering, credit pricing, feature gates and provider-agnostic payments.'
-		]
-	},
 	{
 		id: 'thirdpen',
 		role: 'Founding engineer',

@@ -14,9 +14,7 @@
 {#snippet intro()}
 	I’m a product engineer. I build infrastructure for AI agents and the products on top of it, and I
 	design what I build. I’m the founding engineer at
-	<a class="link" href="https://thirdpen.app" {...external}>Thirdpen</a>
-	and a co-founder of
-	<a class="link" href="https://owostack.com" {...external}>Owostack</a>, after four years at
+	<a class="link" href="https://thirdpen.app" {...external}>Thirdpen</a>, after four years at
 	<a class="link" href="https://cloudplexo.com" {...external}>CloudPlexo</a>.
 {/snippet}
 

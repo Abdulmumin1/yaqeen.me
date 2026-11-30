@@ -74,7 +74,7 @@
 -->
 <article class="page resume">
 	<header class="head">
-		<h1 class="type-title">Abdulmumin (Yaqeen) Abdulkarim</h1>
+		<h1 class="type-title">Abdulmumin <span class="nick">(Yaqeen)</span> Abdulkarim</h1>
 		<p class="tagline type-body">
 			Product engineer. Infrastructure for AI agents, developer tools, and the products on top of
 			them.
@@ -109,9 +109,9 @@
 							<h3 class="type-list">
 								{job.role},
 								{#if job.href}
-									<a class="link" href={job.href} {...external}>{job.place}</a>
+									<a class="link place" href={job.href} {...external}>{job.place}</a>
 								{:else}
-									{job.place}
+									<span class="place">{job.place}</span>
 								{/if}
 							</h3>
 							<p class="terms type-small">
@@ -140,7 +140,7 @@
 				<div class="entry hang-row">
 					<div class="when hang-meta" aria-hidden="true"></div>
 					<p class="project type-ui">
-						<a class="link" href={project.href} {...external}>{project.name}</a>
+						<a class="link name" href={project.href} {...external}>{project.name}</a>
 						<span>{project.line}</span>
 					</p>
 				</div>
@@ -162,10 +162,43 @@
 </article>
 
 <style>
+	/* Colour, to find your way down the page: the accent marks the nickname,
+	   the section headings and the bullets; a deeper rust (the site's own
+	   code colour, readable at small sizes) marks every company, project and
+	   skill group, so the eye can run down the names. */
 	.resume {
+		--mark: #b4380f;
 		display: flex;
 		flex-direction: column;
 		gap: var(--gap-section);
+	}
+
+	:global(.dark) .resume {
+		--mark: #ff8563;
+	}
+
+	.nick {
+		color: var(--color-accent);
+	}
+
+	.resume h2 {
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+		color: var(--color-accent);
+	}
+
+	.resume .place,
+	.resume .name {
+		color: var(--mark);
+	}
+
+	.resume .name {
+		font-weight: 500;
+	}
+
+	.resume .when.label {
+		color: var(--mark);
+		font-style: normal;
 	}
 
 	.head {
@@ -266,7 +299,7 @@
 	}
 
 	.points li::marker {
-		color: var(--color-text-faint);
+		color: var(--color-accent);
 	}
 
 	.project {
@@ -298,6 +331,11 @@
 			color-scheme: light !important;
 		}
 
+		.resume,
+		:global(.dark) .resume {
+			--mark: #b4380f;
+		}
+
 		:global(html:has(.resume) body),
 		:global(html:has(.resume) #layout-wrapper) {
 			display: block;
@@ -327,7 +365,7 @@
 		.head,
 		.summary,
 		h2 {
-			margin-left: 1.25in;
+			margin-left: 1.4in;
 		}
 
 		.head {
@@ -364,6 +402,7 @@
 
 		h2 {
 			margin-bottom: 6pt;
+			padding-bottom: 2.5pt;
 			font-size: 12pt;
 			line-height: 1.2;
 		}
@@ -378,7 +417,8 @@
 
 		.entry {
 			display: grid;
-			grid-template-columns: 1.05in minmax(0, 1fr);
+			/* Wide enough for "Mar 2020 – Feb 2021" in any browser's italic. */
+			grid-template-columns: 1.2in minmax(0, 1fr);
 			column-gap: 0.2in;
 			align-items: baseline;
 			margin-left: 0;

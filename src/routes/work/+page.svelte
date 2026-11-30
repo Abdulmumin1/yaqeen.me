@@ -21,7 +21,7 @@
 <svelte:head>
 	<Seo
 		title="Work"
-		description="Abdulmumin Yaqeen is a product engineer: founding engineer at Thirdpen, co-founder of Owostack, four years at CloudPlexo. His products, systems, design and experiments."
+		description="Abdulmumin Yaqeen is a product engineer: founding engineer at Thirdpen, after four years at CloudPlexo. His products, systems, design and experiments."
 	/>
 </svelte:head>
 
