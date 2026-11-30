@@ -74,7 +74,7 @@
 -->
 <article class="page resume">
 	<header class="head">
-		<h1 class="type-title">Abdulmumin <span class="nick">(Yaqeen)</span> Abdulkarim</h1>
+		<h1 class="type-title">Abdulmumin (Yaqeen) Abdulkarim</h1>
 		<p class="tagline type-body">
 			Product engineer. Infrastructure for AI agents, developer tools, and the products on top of
 			them.
@@ -109,9 +109,9 @@
 							<h3 class="type-list">
 								{job.role},
 								{#if job.href}
-									<a class="link place" href={job.href} {...external}>{job.place}</a>
+									<a class="link" href={job.href} {...external}>{job.place}</a>
 								{:else}
-									<span class="place">{job.place}</span>
+									{job.place}
 								{/if}
 							</h3>
 							<p class="terms type-small">
@@ -162,10 +162,9 @@
 </article>
 
 <style>
-	/* Colour, to find your way down the page: the accent marks the nickname,
-	   the section headings and the bullets; a deeper rust (the site's own
-	   code colour, readable at small sizes) marks every company, project and
-	   skill group, so the eye can run down the names. */
+	/* Only what you can click is in colour: the contacts, the companies and
+	   the projects. It is a deeper rust than the accent (the site's own code
+	   colour), so it stays readable at small sizes, on screen and on paper. */
 	.resume {
 		--mark: #b4380f;
 		display: flex;
@@ -177,28 +176,8 @@
 		--mark: #ff8563;
 	}
 
-	.nick {
-		color: var(--color-accent);
-	}
-
-	.resume h2 {
-		padding-bottom: 0.5rem;
-		border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
-		color: var(--color-accent);
-	}
-
-	.resume .place,
-	.resume .name {
+	.resume .link {
 		color: var(--mark);
-	}
-
-	.resume .name {
-		font-weight: 500;
-	}
-
-	.resume .when.label {
-		color: var(--mark);
-		font-style: normal;
 	}
 
 	.head {
@@ -299,7 +278,7 @@
 	}
 
 	.points li::marker {
-		color: var(--color-accent);
+		color: var(--color-text-faint);
 	}
 
 	.project {
@@ -402,7 +381,6 @@
 
 		h2 {
 			margin-bottom: 6pt;
-			padding-bottom: 2.5pt;
 			font-size: 12pt;
 			line-height: 1.2;
 		}
