@@ -101,7 +101,8 @@
 			</button>
 		</div>
 
-		<div class="flex gap-2">
+		<!-- Six things on one line: on a phone they sit a little closer, and nothing breaks mid-label. -->
+		<div class="flex flex-wrap gap-x-1 gap-y-1 whitespace-nowrap min-[26rem]:gap-x-2">
 			<a href="/about" class="hover:text-text-main transition-colors">about</a>
 			<span class="text-text-faint" aria-hidden="true">/</span>
 			<a href={links.linkedin} class="hover:text-text-main transition-colors">linkedin</a>
@@ -109,6 +110,8 @@
 
 			<a href={resolve('photos')} class="hover:text-text-main transition-colors">photos</a>
 
+			<span class="text-text-faint" aria-hidden="true">/</span>
+			<a href={resolve('mind')} class="hover:text-text-main transition-colors">mind</a>
 			<span class="text-text-faint" aria-hidden="true">/</span>
 			<button
 				type="button"

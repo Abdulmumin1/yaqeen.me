@@ -87,6 +87,12 @@
 			}
 		},
 		{
+			title: 'Mind',
+			callback: () => {
+				goto(resolve('mind'));
+			}
+		},
+		{
 			title: 'Change Theme',
 			nested: [
 				{
