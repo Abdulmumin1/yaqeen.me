@@ -12,8 +12,9 @@
 </script>
 
 {#snippet intro()}
-	I’m a product engineer. I build infrastructure for AI agents and the products on top of it, and I
-	design what I build. I’m the founding engineer at
+	<!-- data-perch: on /work the butterfly flies in and sits on the end of the word, as it does on "yaqeen" at home. -->
+	I’m a product <span data-perch="90% 2%">engineer</span>. I build infrastructure for AI agents and
+	the products on top of it, and I design what I build. I’m the founding engineer at
 	<a class="link" href="https://thirdpen.app" {...external}>Thirdpen</a>, after four years at
 	<a class="link" href="https://cloudplexo.com" {...external}>CloudPlexo</a>.
 {/snippet}

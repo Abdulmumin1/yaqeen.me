@@ -1,6 +1,7 @@
 <script>
 	import { resolve } from '$app/paths';
 	import Seo from '#components/general/seo.svelte';
+	import Butterfly from '#components/home/butterfly.svelte';
 	import WorkCard from '#components/work/workCard.svelte';
 	import WorkExperience from '#components/work/workExperience.svelte';
 	import WorkGuide from '#components/work/workGuide.svelte';
@@ -16,6 +17,14 @@
 
 	const countOf = (chapter) =>
 		chapter.rows?.reduce((total, row) => total + row.entries.length, 0) ?? 0;
+
+	// Which cards keep a seat for the butterfly, by their title. A chapter is far longer
+	// than the window, so with only headings to sit on it would seldom be in sight; with a
+	// seat on every card it would be everywhere and mean nothing. So: one card in each row
+	// of films, on alternate sides, which takes it down a chapter in a zigzag; and one in
+	// five of the smaller cards.
+	const seatAt = (layout, place) =>
+		layout === 'feature' ? place % 4 === 1 || place % 4 === 2 : place % 5 === 0;
 </script>
 
 <svelte:head>
@@ -25,7 +34,11 @@
 	/>
 </svelte:head>
 
-<div class="work">
+<div class="work relative">
+	<!-- The home page's monarch roams here too. It sits where it does there, on a word of the
+	     opening line and by the headings, and by a few of the cards' titles (see seatAt). -->
+	<Butterfly />
+
 	<header class="page-column intro">
 		<h1 class="sr-only">Work</h1>
 
@@ -70,8 +83,12 @@
 					<div class="spread"><WorkIndex entries={row.entries} /></div>
 				{:else}
 					<div class="spread cards cards-{row.layout}">
-						{#each row.entries as entry (entry.slug)}
-							<WorkCard {entry} onopen={(item) => (open = item)} />
+						{#each row.entries as entry, place (entry.slug)}
+							<WorkCard
+								{entry}
+								perch={seatAt(row.layout, place)}
+								onopen={(item) => (open = item)}
+							/>
 						{/each}
 					</div>
 				{/if}

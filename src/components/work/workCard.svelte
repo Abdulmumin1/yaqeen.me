@@ -10,11 +10,12 @@
 	 *
 	 * @typedef {Object} Props
 	 * @property {any} entry - An entry from $lib/data/work.js.
+	 * @property {boolean} [perch] - Whether a butterfly may sit by its title (see $lib/butterfly/habitat.js).
 	 * @property {(entry: any) => void} [onopen] - Play it, or look closer.
 	 */
 
 	/** @type {Props} */
-	let { entry, onopen } = $props();
+	let { entry, perch = false, onopen } = $props();
 
 	const media = $derived(entry.media);
 	const opens = $derived(['youtube', 'video', 'image'].includes(media?.type));
@@ -80,7 +81,7 @@
 
 <article class="card" class:has-media={media && media.type !== 'code'}>
 	<header>
-		<h3 class="title">{entry.title}</h3>
+		<h3 class="title" data-perch={perch ? '' : undefined}>{entry.title}</h3>
 		{#if entry.summary}<p class="summary">{entry.summary}</p>{/if}
 	</header>
 

@@ -13,11 +13,12 @@
 	<h2 id="experience-title" class="section-heading">Experience</h2>
 
 	<div class="row-list">
-		{#each workExperience as job (job.id)}
+		{#each workExperience as job, place (job.id)}
 			<div class="hang-row">
 				<div class="hang-meta">{job.years}</div>
 				<div class="role">
-					<h3 class="type-list">
+					<!-- data-perch: a butterfly on the page may sit at the end of the list, where it began. -->
+					<h3 class="type-list" data-perch={place === workExperience.length - 1 ? '' : undefined}>
 						{job.role},
 						{#if job.href}
 							<a class="link" href={job.href} {...external}>{job.place}</a>
