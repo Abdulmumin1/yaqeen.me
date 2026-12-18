@@ -37,7 +37,7 @@
 <svelte:head>
 	<Seo
 		title="Abdulmumin Yaqeen"
-		description="Product engineer and writer. Founding engineer at Thirdpen, building infrastructure for AI agents, dev tools, and the products on top of them."
+		description="Product engineer and writer, building infrastructure for AI agents, dev tools, and the products on top of them. Previously founding engineer at Thirdpen."
 		canonical={siteOrigin}
 		image={defaultSocialImage}
 	/>

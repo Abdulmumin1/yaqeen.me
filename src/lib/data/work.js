@@ -133,7 +133,7 @@ const session = (name, length) => ({
 
 /* ---- 01 · Products ------------------------------------------------------ */
 
-// The two I work on now come first, then the ones I made on my own.
+// The two I built with teams come first, then the ones I made on my own.
 const products = [
 	fromProject('Thirdpen', {
 		kind: 'product',

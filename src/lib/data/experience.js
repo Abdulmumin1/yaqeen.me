@@ -26,11 +26,11 @@ export const experience = [
 		role: 'Founding engineer',
 		place: 'Thirdpen',
 		href: 'https://thirdpen.app',
-		years: '2025 – now',
-		dates: 'Sep 2025 – Present',
+		years: '2025 – 2026',
+		dates: 'Sep 2025 – Sep 2026',
 		terms: 'Full-time · Kigali, Rwanda, hybrid',
 		line: [
-			'An AI agent for teams, made for long-running work. I build the product, put it into nine languages, and make its launch films.'
+			'An AI agent for teams, made for long-running work. I built the product, put it into nine languages, and made its launch films.'
 		],
 		points: [
 			'Founding engineer on Thirdpen, an AI agent platform for teams and long-running work.',
