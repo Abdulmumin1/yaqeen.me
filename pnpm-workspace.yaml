@@ -11,3 +11,8 @@ overrides:
   wrangler: '>=4.59.1'
   satori: '~0.33.5'
   katex: '>=0.18.2'
+  # GHSA-42h4-gpjh-8xhf (CVE-2026-145165): domutils 3 is affected and will not
+  # be patched, so lift htmlparser2 — only reached through @cf-wasm/og's
+  # html-to-react — onto the line that depends on domutils 4.1.x.
+  htmlparser2: '>=11.0.0'
+  domutils: '>=4.1.2'
