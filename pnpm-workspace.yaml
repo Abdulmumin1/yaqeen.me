@@ -16,3 +16,9 @@ overrides:
   # html-to-react — onto the line that depends on domutils 4.1.x.
   htmlparser2: '>=11.0.0'
   domutils: '>=4.1.2'
+  # miniflare names ws 8.21.0 outright, and even the newest miniflare names
+  # 8.23.1, short of the 8.23.4 that carries the WebSocket DoS fixes.
+  ws: '^8.23.4'
+  # satori pins fflate 0.7.3, short of the 0.7.5 that stops unzipSync looping
+  # on a malformed ZIP64 archive.
+  fflate: '^0.7.5'
